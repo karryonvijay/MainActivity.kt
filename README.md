@@ -1,1 +1,5 @@
-The objective of this assignment is to develop an application designed to facilitate user communication with contacts by providing ideas and suggestions based on the time of day, as requested by the user. The application will recommend appropriate activities for designated times of the day. It includes input options for morning, afternoon, and evening, and displays tailored suggestions in a designated area. A reset button enables users to revert all options to the original default settings
+private lateinit var otpInput: EditText
+private lateinit var verifyButton: Button
+val verifyButton = Button(this)
+verifyButton = Button(this)
+verifyButton.visibility = View.VISIBLE
