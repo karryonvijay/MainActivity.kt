@@ -1,178 +1,105 @@
+
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/_sky"
-    tools:context=".MainActivity"
-    >
-
+    android:background="#F3F6FA">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:padding="20dp">
 
         <TextView
-            android:id="@+id/headerEyebrow"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_eyebrow_chip"
-            android:paddingStart="14dp"
-            android:paddingTop="6dp"
-            android:paddingEnd="14dp"
-            android:paddingBottom="6dp"
-            android:text="@string/header_eyebrow"
-            android:textColor="@color/navy"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/headerTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            android:text="@string/header_title"
-            android:textColor="@color/white"
+            android:text="Karry-On 🚚"
+            android:textColor="#12345A"
             android:textSize="30sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"/>
 
         <TextView
-            android:id="@+id/headerSubtitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:text="@string/header_subtitle"
-            android:textColor="@color/black"
-            android:textSize="16sp" />
+            android:text="Driver Management Dashboard"
+            android:textColor="#555555"
+            android:textSize="16sp"
+            android:layout_marginTop="6dp"/>
 
-        <com.google.android.material.card.MaterialCardView
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
-            app:cardBackgroundColor="@color/white"
-            app:cardCornerRadius="28dp"
-            app:cardElevation="6dp"
-            app:strokeColor="@color/card_stroke"
-            app:strokeWidth="1dp">
+            android:text="ASSIGN NEW DRIVER"
+            android:textColor="#12345A"
+            android:textSize="19sp"
+            android:textStyle="bold"
+            android:layout_marginTop="30dp"/>
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="22dp">
+        <EditText
+            android:id="@+id/driverNameInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Driver Name"
+            android:inputType="textPersonName"
+            android:layout_marginTop="12dp"/>
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/input_prompt"
-                    android:textColor="@color/navy"
-                    android:textSize="20sp"
-                    android:textStyle="bold" />
+        <EditText
+            android:id="@+id/driverPhoneInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Driver Mobile Number"
+            android:inputType="phone"
+            android:maxLength="10"/>
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="@string/input_hint_text"
-                    android:textColor="@color/supporting_text"
-                    android:textSize="14sp" />
+        <EditText
+            android:id="@+id/vehicleInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Vehicle Number"
+            android:inputType="textCapCharacters"/>
 
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/timeInputLayout"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
-                    android:hint="@string/time_input_label"
-                    app:boxBackgroundColor="@color/input_surface"
-                    app:boxCornerRadiusBottomEnd="18dp"
-                    app:boxCornerRadiusBottomStart="18dp"
-                    app:boxCornerRadiusTopEnd="18dp"
-                    app:boxCornerRadiusTopStart="18dp"
-                    app:boxStrokeColor="@color/teal"
-                    app:hintTextColor="@color/teal">
+        <EditText
+            android:id="@+id/tripDetailsInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Pickup and Delivery Location"
+            android:inputType="textCapSentences"/>
 
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/timeInputEditText"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:inputType="textCapWords"
-                        android:paddingTop="14dp"
-                        android:paddingBottom="14dp"
-                        android:textColor="@color/navy"
-                        android:textColorHint="@color/supporting_text"
-                        tools:text="Morning" />
-                </com.google.android.material.textfield.TextInputLayout>
+        <Button
+            android:id="@+id/assignButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ASSIGN DRIVER"
+            android:layout_marginTop="20dp"/>
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/suggestButton"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
-                    android:insetTop="0dp"
-                    android:insetBottom="0dp"
-                    android:paddingTop="14dp"
-                    android:paddingBottom="14dp"
-                    android:text="@string/get_spark"
-                    android:textAllCaps="false"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    app:backgroundTint="@color/coral"
-                    app:cornerRadius="20dp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="LIVE DRIVER TRACKING"
+            android:textColor="#12345A"
+            android:textSize="19sp"
+            android:textStyle="bold"
+            android:layout_marginTop="35dp"/>
 
-                <com.google.android.material.card.MaterialCardView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
-                    app:cardBackgroundColor="@color/light_gold"
-                    app:cardCornerRadius="24dp"
-                    app:strokeColor="@color/gold_stroke"
-                    app:strokeWidth="1dp">
+        <TextView
+            android:id="@+id/trackingTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Driver Location Status"
+            android:textColor="#222222"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:layout_marginTop="15dp"/>
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="20dp">
+        <TextView
+            android:id="@+id/trackingText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="No active driver tracking yet."
+            android:textColor="#555555"
+            android:textSize="15sp"
+            android:layout_marginTop="8dp"/>
 
-                        <TextView
-                            android:id="@+id/suggestionTitle"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="@string/default_suggestion_title"
-                            android:textColor="@color/navy"
-                            android:textSize="18sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/suggestionText"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
-                            android:lineSpacingExtra="4dp"
-                            android:text="@string/default_suggestion_body"
-                            android:textColor="@color/navy"
-                            android:textSize="15sp" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/resetButton"
-                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:text="@string/reset"
-                    android:textAllCaps="false"
-                    android:textColor="@color/navy"
-                    android:textSize="15sp"
-                    android:textStyle="bold"
-                    app:cornerRadius="20dp"
-                    app:strokeColor="@color/navy"
-                    app:strokeWidth="1dp" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
     </LinearLayout>
-</androidx.core.widget.NestedScrollView>
+</ScrollView>
