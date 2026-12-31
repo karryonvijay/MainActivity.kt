@@ -1,10 +1,10 @@
+
 package com.example.socialspark
 
 import android.os.Bundle
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.socialspark.databinding.ActivityMainBinding
-import java.util.Locale
-//SOCIAL SUGGESTION APPLICATION WHICH GIVES USER SUGGESTIONS FOR BETTER COMMUNICATION AND SOCIALIZING BASED ON APPROPRIATE TIME OF DAY.
 
 class MainActivity : AppCompatActivity() {
 
@@ -12,48 +12,57 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
-//OUTPUT FEATURE FOR THAT DISPLAYS SUGGESTIONS WHEN BUTTON IS PRESSED
-        binding.suggestButton.setOnClickListener {
-            showSparkSuggestion()
-        }
-//RESET FEATURE TO UNDO USER INPUT TO DEFAULT SETTINGS
-        binding.resetButton.setOnClickListener {
-            binding.timeInputEditText.text?.clear()
-            binding.suggestionTitle.text = getString(R.string.default_suggestion_title)
-            binding.suggestionText.text = getString(R.string.default_suggestion_body)
-            binding.timeInputLayout.error = null
+
+        binding.assignButton.setOnClickListener {
+            assignDriver()
         }
     }
 
-    private fun showSparkSuggestion() {
-         // SIMPLIFY INPUT FOR USER SO OUTPUT IS NOT AFFECTED BY SPACES OR LETTER CASE
-        val userInput = binding.timeInputEditText.text?.toString()?.trim().orEmpty()
-        val normalizedInput = userInput.lowercase(Locale.getDefault())
-//STANBY FEATURE
-        if (normalizedInput.isEmpty()) {
-            binding.timeInputLayout.error = getString(R.string.empty_input_error)
-            binding.suggestionTitle.text = getString(R.string.default_suggestion_title)
-            binding.suggestionText.text = getString(R.string.default_suggestion_body)
+    private fun assignDriver() {
+
+        val name = binding.driverNameInput.text.toString().trim()
+        val phone = binding.driverPhoneInput.text.toString().trim()
+        val vehicle = binding.vehicleInput.text.toString().trim()
+        val trip = binding.tripDetailsInput.text.toString().trim()
+
+        if (name.isEmpty() || phone.isEmpty() ||
+            vehicle.isEmpty() || trip.isEmpty()) {
+
+            Toast.makeText(
+                this,
+                "Please fill all details",
+                Toast.LENGTH_SHORT
+            ).show()
+
             return
         }
 
-        binding.timeInputLayout.error = null
-//SOCIAL SPARK SET IN DIFFERENT PERIODS OF THE DAY THAT WILL BE IMPLEMENTED WITH IF STATMENTS
-        if (normalizedInput == "morning") {
-            binding.suggestionTitle.text = getString(R.string.morning_title)
-            binding.suggestionText.text = getString(R.string.morning_sparks)
-        } else if (normalizedInput == "afternoon") {
-            binding.suggestionTitle.text = getString(R.string.afternoon_title)
-            binding.suggestionText.text = getString(R.string.afternoon_sparks)
-        } else if (normalizedInput == "evening") {
-            binding.suggestionTitle.text = getString(R.string.evening_title)
-            binding.suggestionText.text = getString(R.string.evening_sparks)
-        } else {
-            //CORRECTIONS FOR INPUT ERRORS
-            binding.suggestionTitle.text = getString(R.string.unknown_time_title)
-            binding.suggestionText.text = getString(R.string.unknown_time_message)
+        if (phone.length != 10 || !phone.all { it.isDigit() }) {
+            Toast.makeText(
+                this,
+                "Enter valid 10 digit mobile number",
+                Toast.LENGTH_SHORT
+            ).show()
+
+            return
         }
+
+        binding.trackingTitle.text = "Driver Assigned Successfully"
+
+        binding.trackingText.text =
+            "Driver: $name\n" +
+            "Phone: $phone\n" +
+            "Vehicle: $vehicle\n" +
+            "Trip: $trip\n\n" +
+            "Live tracking: Not connected yet"
+
+        Toast.makeText(
+            this,
+            "Driver assigned successfully!",
+            Toast.LENGTH_LONG
+        ).show()
     }
 }
